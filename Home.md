@@ -31,9 +31,9 @@ Note: This feature reads the playtime statistic directly from your playerdata fi
 This command may look complex because of its parameters, but the structure is straightforward:
 1. `[statistic_target]`: This can be any block (e.g., `stone`), item, or entity (e.g., `zombie`) that has a trackable statistic.
 2. `[display_location]`: Where the information should be displayed. The available options are:
-  * `chat`: Shows updates as messages in the chat window.
-  * `actionbar`: Shows a constantly updated message right above your hotbar.
-  * `title`: Shows a constantly updated message in the center of your screen.
+   * `chat`: Shows updates as messages in the chat window.
+   * `actionbar`: Shows a constantly updated message right above your hotbar.
+   * `title`: Shows a constantly updated message in the center of your screen.
 3. `[statistic_type]`: The specific action you want to track. Common types include `mined` for blocks, or `killed` and `killed_by` for entities.
 
 Examples:
