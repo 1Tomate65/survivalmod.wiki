@@ -1,65 +1,71 @@
-# Welcome to the survivalmod wiki!
-**This Wiki is not always up-to-date but I try my best to update it regurly.**
+# Welcome to the Survival Mod Wiki!
+**Please note: This wiki is a work in progress. I do my best to keep it updated regularly, but some information may not be completely up-to-date.**
 
-## **The Survival Command**
-The survival command is a simple but elgent command to menage and send text outputs to players.
+## **The `/survival` Command**
+The `/survival` command is a simple yet elegant tool for managing and displaying custom text to players.
+
+Use Cases:
+* **Rules**: You can define a set of server rules that any player can view at any time.
+* **Material** List: Managing materials for a team project can be difficult. This feature allows you to create a shared list of required items and assign who is responsible for gathering them.
+* **Changelog**: If you've updated your server or modpack, you can use this command to provide players with a changelog they can easily access.
+
+The `/survival` command has several subcommands. One is shared with the `/toggle` command:
+* `language`: Changes the display language for the mod's text output for the player executing the command.
+
+It also has three unique subcommands:
+* `version`: Compares your installed version with the latest version available on Modrinth. It will notify you if an update is available.
+* `autoupdate`: This is an administrative command, sometimes referred to as a 'hard reset'. It forces a rewrite of certain configuration files, which can be useful to fix critical issues or corruption.
+* `reload`: Reloads the `survival.json` file located in `config/survival/version/survival.json`. This applies any manual changes you've made to the text outputs without requiring a server or game restart.
+  * **Quick side note**: The `reload` command only updates the content of existing text outputs. It cannot be used to add entirely new subcommands; a full restart is required for that.
+
+
+
+## **The `/toggle` Command**
+The /toggle command allows you to track various player statistics and display them in different ways on your screen.
+
+/toggle timeplayed
+This command displays your total playtime on the current world in your action bar.
+Note: This feature reads the playtime statistic directly from your playerdata file within the world save.
+
+/toggle [statistic_target] [display_location] [statistic_type]
+This command may look complex because of its parameters, but the structure is straightforward:
+1. `[statistic_target]`: This can be any block (e.g., `stone`), item, or entity (e.g., `zombie`) that has a trackable statistic.
+2. `[display_location]`: Where the information should be displayed. The available options are:
+  * `chat`: Shows updates as messages in the chat window.
+  * `actionbar`: Shows a constantly updated message right above your hotbar.
+  * `title`: Shows a constantly updated message in the center of your screen.
+3. `[statistic_type]`: The specific action you want to track. Common types include `mined` for blocks, or `killed` and `killed_by` for entities.
+
 Examples:
-* Rules - you can set diferent rules and anybody can read them without changing much
-* Material List - Working with a team and meneging ethery Item needed can be dificult, here you can set up an list of items and who is responsable for it. 
-* Changelog Made an Update to a Server give then the ability to read it with this command.
-
-The Survival command has one commands that can also be found in the toggle command.
-* language - Language is well to change the language and text output to the player.
-
-Also the Survival Mod has three unique once:
-* version - this can grab and give you the the version on modrinth and your installed one to send a message if the owner could update the mod
-* autoupdate - This is more of a devfix if something is more broken and a file in the config needs a rewrite. This could be called hardreset or something.
-* reload - Reload reloads the survial.json file located in "config/survival/version/survival.json" and changes the text from the outputs to whataver you changed it too. 
-**Quick side note**: 
-A Reload does change the output of existing subcommands but it cannnot add new once.
-
-
-## **Toggle**
-Toggle is big and complex but also simple at the same time.
-
-**/toggle timeplayed**
-With this command you can show to yourself how long you've been on a world.
-Note: This grabs the date from the playerdate in the world directory
-
-**/toggle stone actionbar mined**
-I know a lot of perameters, but bear with me ok?
-first /toggle is just the command its always there.
-Secend "stone" this can be anything if its available. yes even a zombie.
-In the fird spot is the location, where you want to see it. So in this case the stone will be showen in the actionbar. The thing above your hotbar, in case you don't know that.
-And lastly "mined" in case of a Zombie you could or might want to show killed or killed_by because it shows how much you did a certain thing.
-
-Examples by default 
-So If The command is like this:
-/toggle stone actionbar mined
-it whould show like this:
-You've mined 0-(-1) stone
-
-But if you send this command: 
-/toggle zombie chat killed
-It whould show like this in chat
-> You've killed 0 Zombie's.
-
-> You've killed 10 Zombie's.
-
-> You've killed 20 Zombie's.
-
-> You've killed 30 Zombie's.
-...
-
-tile is like actionbar constalty updatting while chat is only in groups of ten but this number can be modefied to anything in conf.json   "ChatMsgFrequency"
+If you execute the command:
+`/toggle stone actionbar mined`
+The following text would appear in your action bar:
+***
+      You've mined X stone
+***
+If you execute this command:
+`/toggle zombie chat killed`
+The following messages would appear in your chat at certain intervals:
+***
+      You've killed 10 zombies.
+      You've killed 20 zombies.
+      ...
+***
+The `actionbar` and `title` displays update constantly in real-time. The `chat` display, by default, only sends a message in increments. This frequency can be changed in the `conf.json` file by modifying the `"ChatMsgFrequency"` value.
 
 
-## **Bugs & Nots**
-The Survival Mod is in its early phase, so there are notable bugs and misbehavior that are known und activly or inactivly worked on.
-Here is a small list with all of them that are know:
-* Nether_shalter_1 + 2 are identicle and spawn always in a grid like pattern on the netheroof
-* The Plains Biome Structures spawn always in a group like formation (if it can)
-* All End Structures could generate in the void
-* The Loot of Most structures are to much and way to op
-* There is no structure for the tundra or any snowy biome
 
+
+
+## **Bugs & Notes**
+The Survival Mod is in an early stage of development. As a result, there are some known bugs and issues. Here is a list of them:
+
+The Nether_shelter_1 and Nether_shelter_2 structures are identical and currently spawn in a predictable grid-like pattern on the Nether roof.
+
+Structures in Plains biomes tend to generate in clusters when space allows.
+
+All custom End structures have a chance to generate partially or fully in the void.
+
+The loot tables in most custom structures are not yet balanced and are often considered overpowered.
+
+Currently, there are no custom structures that generate in tundra or other snowy biomes.
