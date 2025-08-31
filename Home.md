@@ -43,8 +43,11 @@ But if you send this command:
 /toggle zombie chat killed
 It whould show like this in chat
 > You've killed 0 Zombie's.
+
 > You've killed 10 Zombie's.
+
 > You've killed 20 Zombie's.
+
 > You've killed 30 Zombie's.
 ...
 
