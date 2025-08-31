@@ -15,8 +15,8 @@ The `/survival` command has several subcommands. One is shared with the `/toggle
 It also has three unique subcommands:
 * `version`: Compares your installed version with the latest version available on Modrinth. It will notify you if an update is available.
 * `autoupdate`: This is an administrative command, sometimes referred to as a 'hard reset'. It forces a rewrite of certain configuration files, which can be useful to fix critical issues or corruption.
-* `reload`: Reloads the `survival.json` file located in `config/survival/version/survival.json`. This applies any manual changes you've made to the text outputs without requiring a server or game restart.
-  * **Quick side note**: The `reload` command only updates the content of existing text outputs. It cannot be used to add entirely new subcommands; a full restart is required for that.
+* `reload`: Reloads the `survival.json` file located in `config/survival/[mod_version]/survival.json`. This applies any manual changes you've made to the text outputs without requiring a server or game restart.
+  * **Note**: In the path, `[mod_version]` is a placeholder for the mod's version number you are using (e.g., 0.2.4).
 
 
 
@@ -59,13 +59,8 @@ The `actionbar` and `title` displays update constantly in real-time. The `chat` 
 
 ## **Bugs & Notes**
 The Survival Mod is in an early stage of development. As a result, there are some known bugs and issues. Here is a list of them:
-
-The Nether_shelter_1 and Nether_shelter_2 structures are identical and currently spawn in a predictable grid-like pattern on the Nether roof.
-
-Structures in Plains biomes tend to generate in clusters when space allows.
-
-All custom End structures have a chance to generate partially or fully in the void.
-
-The loot tables in most custom structures are not yet balanced and are often considered overpowered.
-
-Currently, there are no custom structures that generate in tundra or other snowy biomes.
+* The `Nether_shelter_1` and `Nether_shelter_2` structures are identical and currently spawn in a predictable grid-like pattern on the Nether roof.
+* Structures in Plains biomes tend to generate in clusters when space allows.
+* All custom End structures have a chance to generate partially or fully in the void.
+* The loot tables in most custom structures are not yet balanced and are often considered overpowered.
+* Currently, there are no custom structures that generate in tundra or other snowy biomes.
